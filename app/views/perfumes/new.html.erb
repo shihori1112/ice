@@ -1,0 +1,59 @@
+<%= form_for(@perfume, class: 'form-horizontal', role: 'form') do |f| %>
+  <div class="perfume-container">
+
+    <!-- Q1 -->
+    <div class="col-12"><p>Q1. 今のあなたのテンションは？</p></div>
+    <div class="col-12">
+      <%= f.radio_button :question1, "A", id: "q1a" %><label for="q1a">元気いっぱい</label>
+      <%= f.radio_button :question1, "B", id: "q1b" %><label for="q1b">ちょっと疲れ気味、、、癒されたい</label>
+      <%= f.radio_button :question1, "C", id: "q1c" %><label for="q1c">なんとなく集中したい</label>
+      <%= f.radio_button :question1, "D", id: "q1d" %><label for="q1d">誰かとワイワイ過ごしたい</label>
+      <%= f.radio_button :question1, "E", id: "q1e" %><label for="q1e">静かにのんびりしたい</label>
+    </div>
+
+    <!-- Q2 -->
+    <div class="col-12"><p>Q2. 今どこにいる？</p></div>
+    <div class="col-12">
+      <%= f.radio_button :question2, "A", id: "q2a" %><label for="q2a">おうちでまったり</label>
+      <%= f.radio_button :question2, "B", id: "q2b" %><label for="q2b">学校・職場</label>
+      <%= f.radio_button :question2, "C", id: "q2c" %><label for="q2c">カフェや図書館など静かな場所</label>
+      <%= f.radio_button :question2, "D", id: "q2d" %><label for="q2d">外出中・移動の合間で</label>
+      <%= f.radio_button :question2, "E", id: "q2e" %><label for="q2e">友達や家族と一緒にいる</label>
+    </div>
+
+    <!-- Q3 -->
+    <div class="col-12"><p>Q3. おやつを食べるときのあなたのこだわりは？</p></div>
+    <div class="col-12">
+      <%= f.radio_button :question3, "A", id: "q3a" %><label for="q3a">スピード！すぐ食べたい</label>
+      <%= f.radio_button :question3, "B", id: "q3b" %><label for="q3b">香りや食感を大切に味わう</label>
+      <%= f.radio_button :question3, "C", id: "q3c" %><label for="q3c">食べながら考え事する</label>
+      <%= f.radio_button :question3, "D", id: "q3d" %><label for="q3d">誰かとシェアして食べる</label>
+      <%= f.radio_button :question3, "E", id: "q3e" %><label for="q3e">飲み物と一緒にじっくり楽しむ</label>
+    </div>
+
+    <!-- Q4 -->
+    <div class="col-12"><p>Q4. もし今日一日だけ「おやつ王国」に行けるなら、どんな場所に行く？</p></div>
+    <div class="col-12">
+      <%= f.radio_button :question4, "A", id: "q4a" %><label for="q4a">元気が出るスイーツの泉</label>
+      <%= f.radio_button :question4, "B", id: "q4b" %><label for="q4b">ふわふわ雲の丘</label>
+      <%= f.radio_button :question4, "C", id: "q4c" %><label for="q4c">透明なキャンディの研究所</label>
+      <%= f.radio_button :question4, "D", id: "q4d" %><label for="q4d">月明かりのクッキー広場</label>
+      <%= f.radio_button :question4, "E", id: "q4e" %><label for="q4e">静かな森のカフェテラス</label>
+    </div>
+
+    <!-- Q5 -->
+    <div class="col-12"><p>Q5. 今、どんな味の気分？</p></div>
+    <div class="col-12">
+      <%= f.radio_button :question5, "A", id: "q5a" %><label for="q5a">甘くて幸せになる味がいい</label>
+      <%= f.radio_button :question5, "B", id: "q5b" %><label for="q5b">しょっぱい、食感があるもの</label>
+      <%= f.radio_button :question5, "C", id: "q5c" %><label for="q5c">さっぱりした味ですっきりしたい</label>
+      <%= f.radio_button :question5, "D", id: "q5d" %><label for="q5d">優しい味でほっとしたい</label>
+      <%= f.radio_button :question5, "E", id: "q5e" %><label for="q5e">辛いもので刺激が欲しい</label>
+    </div>
+
+  </div>
+
+  <div class="sindanbotan">
+    <%= f.submit " 診断する " %>
+  </div>
+<% end %>

@@ -1,0 +1,61 @@
+<div class="intoro">
+  <h5>診断結果</h5>
+  <p>あなたにぴったりのタイプは…</p>
+</div>
+
+<% top = @perfume.top_result %>
+
+<div class="perfume-container result-card">
+  <h3><%= top[:name] %></h3>
+  <p><%= top[:desc] %></p>
+
+  <div class="result-hero">
+    <%= image_tag result_image_path(top[:id]), alt: top[:name], class: "result-image" %>
+  </div>
+
+  <div class="result-meta">
+    <h4>おすすめお菓子</h4>
+    <ul>
+      <% top[:recommends].each do |snack| %>
+        <li><%= snack %></li>
+      <% end %>
+    </ul>
+
+    <h4>本日のダジャレ</h4>
+    <p class="pun"><%= top[:pun] %></p>
+  </div>
+
+  <p class="score">（スコア：<%= top[:count] %>）</p>
+
+  <hr>
+
+  <details>
+    <summary>スコア内訳（タイプ1〜5）を開く</summary>
+    <% counts = @perfume.type_counts %>
+    <ul>
+      <% (1..5).each do |tid| %>
+        <li><%= Perfume::RESULT_NAMES[tid] %>：<%= counts[tid] %></li>
+      <% end %>
+    </ul>
+  </details>
+
+  <hr>
+
+  <h6>あなたの回答</h6>
+  <ul>
+    <% @perfume.answers.each_with_index do |ans, i| %>
+      <li>Q<%= i + 1 %>：<%= ans.presence || "-" %></li>
+    <% end %>
+  </ul>
+
+  <div class="actions">
+    <%= link_to "もう一度診断する", new_perfume_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+
+
+
+
+
+
